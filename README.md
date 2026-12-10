@@ -52,3 +52,9 @@
 ### Semantic error
 
 - [증상별 색인](docs/05-troubleshooting/semantic/00-README.md)
+
+## 아키텍처
+
+- [세션 관리](docs/06-architecture/01-session.md)
+- [Spring과 Rust 함께 쓰기](docs/06-architecture/02-spring-and-rust.md)
+- [데이터 엔지니어링](docs/06-architecture/03-data-formats.md)
