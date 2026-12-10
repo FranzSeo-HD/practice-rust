@@ -23,6 +23,8 @@
 |---|---|---|
 | 변수나 함수를 찾을 수 없다고 한다 | E0425 | |
 | 메서드가 없다고 한다 | E0599 | |
+| struct에 그 field가 없다고 한다 | E0560, E0609 | [없는 field 이름 사용](E0560-unknown-struct-field.md) |
+| field가 private이라고 한다 | E0616 | [private field에 접근](E0616-private-field.md) |
 
 ---
 

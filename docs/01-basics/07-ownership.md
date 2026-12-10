@@ -62,6 +62,81 @@ let r;
 println!("{r}"); // 에러 E0597
 ```
 
+### 할당과 해제 시점 확인
+
+`Drop`을 구현하면 해제되는 순간을 출력할 수 있다. 할당은 값을 만드는 줄에서, 해제는 owner의 scope가 끝나는 곳에서 일어난다.
+
+```rust
+struct Data(String);
+
+impl Drop for Data {
+    fn drop(&mut self) {
+        println!("  해제: {}", self.0);
+    }
+}
+
+fn make(name: &str) -> Data {
+    println!("  할당: {name}");
+    Data(String::from(name))
+}
+
+fn consume(d: Data) {
+    println!("  consume이 받음: {}", d.0);
+}                                    // 여기서 해제
+
+fn main() {
+    println!("1. scope");
+    {
+        let _a = make("a");
+        println!("  블록 안");
+    }                                // a 해제
+
+    println!("2. move");
+    let b = make("b");
+    let c = b;                       // 할당도 해제도 없음. owner만 변경
+
+    println!("3. function에 넘기기");
+    let d = make("d");
+    consume(d);
+    println!("  consume 끝");
+
+    println!("4. 값 교체");
+    let mut e = make("e1");
+    e = make("e2");                  // e1 해제
+
+    println!("5. 직접 해제");
+    drop(c);                         // b에서 받은 값 해제
+
+    println!("6. main 끝");
+    println!("  마지막 값: {}", e.0);
+}                                    // e2 해제
+```
+
+실행 결과:
+
+```text
+1. scope
+  할당: a
+  블록 안
+  해제: a
+2. move
+  할당: b
+3. function에 넘기기
+  할당: d
+  consume이 받음: d
+  해제: d
+  consume 끝
+4. 값 교체
+  할당: e1
+  할당: e2
+  해제: e1
+5. 직접 해제
+  해제: b
+6. main 끝
+  마지막 값: e2
+  해제: e2
+```
+
 ## 값을 오래 살리기
 
 오래 살아야 하는 값은 반환하거나, 오래 사는 저장소에 ownership을 넘긴다.

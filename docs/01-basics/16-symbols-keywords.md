@@ -33,6 +33,28 @@
 | `#[]` | attribute | `#[derive(Debug)]` |
 | `//` | 주석 | `// 설명` |
 
+### `::`와 `.`의 차이
+
+`::`는 **"~ 안에 있는"** 이라는 뜻의 경로 구분자다. 왼쪽은 이름(module, 타입, enum)이고, 오른쪽은 그 안에 속한 항목이다.
+
+| 코드 | 의미 |
+|---|---|
+| `std::fmt` | `std` crate 안의 `fmt` module |
+| `String::from("a")` | `String` 타입 안의 `from` function |
+| `i32::MAX` | `i32` 타입 안의 상수 |
+| `Option::Some(1)` | `Option` enum 안의 `Some` |
+
+`.`은 **값**에 대해 사용하고, `::`는 **이름**에 대해 사용한다.
+
+```rust
+fn main() {
+    let s = String::from("hi");      // 타입::function (아직 값이 없음)
+    println!("{}", s.len());         // 값.method
+}
+```
+
+Java는 둘 다 `.`을 사용한다(`java.util.List`, `Integer.MAX_VALUE`, `s.length()`).
+
 ## 서식 문자열
 
 | 표기 | 의미 |

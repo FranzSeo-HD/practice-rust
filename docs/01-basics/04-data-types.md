@@ -269,6 +269,18 @@ let n: i32 = "12332".parse().unwrap(); // 문자열 → 숫자 (숫자가 아니
 
 자동 형변환은 없다. `let s: String = 12332;`는 에러(E0308).
 
+### `String::from("...")`의 의미
+
+| 부분 | 의미 |
+|---|---|
+| `String` | 타입 이름 |
+| `::` | 타입에 속한 function을 호출 (Java의 `String.valueOf()`처럼 static method) |
+| `from` | 다른 타입의 값으로 새 값을 만드는 function |
+
+`"12332"`는 실행 파일에 들어 있는 읽기 전용 `&str`이다. `String::from`은 이 글자를 heap에 복사해 수정할 수 있는 `String`을 만든다.
+
+`"12332".to_string()`도 결과가 같다.
+
 ### 리터럴, 슬라이스, String
 
 | | 설명 | 데이터 위치 |
