@@ -58,3 +58,4 @@
 - [세션 관리](docs/06-architecture/01-session.md)
 - [Spring과 Rust 함께 쓰기](docs/06-architecture/02-spring-and-rust.md)
 - [데이터 엔지니어링](docs/06-architecture/03-data-formats.md)
+- [배포](docs/06-architecture/04-deployment.md)
