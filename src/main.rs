@@ -1,3 +1,4 @@
 fn main() {
-    println!("Hello, world!");
+    let mut x: i32 = 5;
+    x = 6;
 }
