@@ -1,28 +1,28 @@
-# 소유권
+# ownership
 
-## 소유권 규칙과 이동(move)
+## ownership 규칙과 move
 
-1. 모든 값에는 주인(owner)이 있다.
-2. 주인은 한 번에 하나다.
-3. 주인이 범위를 벗어나면 값이 해제(drop)된다. GC는 없다.
+1. 모든 값에는 owner가 있다.
+2. owner는 한 번에 하나다.
+3. owner가 범위를 벗어나면 값이 해제(drop)된다. GC는 없다.
 
 ```rust
 {
     let a = String::from("hello"); // 힙 할당
-    let b = a;                     // 주인이 a → b
+    let b = a;                     // owner가 a → b
 }                                  // b가 사라지며 해제
 ```
 
-파일, DB 연결도 같은 방식으로 자동으로 닫힌다. `Rc`는 마지막 소유자가 사라질 때 해제되며, 순환 참조가 생기면 누수된다.
+파일, DB 연결도 같은 방식으로 자동으로 닫힌다. `Rc`는 마지막 owner가 사라질 때 해제되며, 순환 참조가 생기면 누수된다.
 
-## 참조와 빌림(borrow)
+## reference와 borrow
 
 함수에 값을 어떻게 넘길지 코드에 적는다.
 
 ```rust
-fn take(v: Vec<i32>) {}                      // 소유권 이동 (move)
-fn read(v: &Vec<i32>) {}                     // 빌림: 읽기만
-fn change(v: &mut Vec<i32>) { v.push(1); }   // 빌림: 수정 가능
+fn take(v: Vec<i32>) {}                      // ownership move
+fn read(v: &Vec<i32>) {}                     // borrow: 읽기만
+fn change(v: &mut Vec<i32>) { v.push(1); }   // borrow: 수정 가능
 
 fn main() {
     let mut list = Vec::new();
@@ -36,8 +36,6 @@ fn main() {
 `i32`처럼 `Copy`인 타입은 복사돼서 원본을 계속 쓸 수 있다.
 
 참고: Java는 항상 Call by Value이고, 객체는 참조값이 복사된다.
-
-## 슬라이스
 
 ## 해제 시점
 
@@ -66,7 +64,7 @@ println!("{r}"); // 에러 E0597
 
 ## 값을 오래 살리기
 
-오래 살아야 하는 값은 반환하거나, 오래 사는 저장소에 소유권을 넘긴다.
+오래 살아야 하는 값은 반환하거나, 오래 사는 저장소에 ownership을 넘긴다.
 
 ```rust
 use std::collections::HashMap;
@@ -77,7 +75,7 @@ struct Session {
 
 fn login(store: &mut HashMap<u32, Session>) {
     let s = Session { user: "Kim".to_string() };
-    store.insert(1, s); // 주인이 s → store
+    store.insert(1, s); // owner가 s → store
 }
 
 fn main() {
@@ -89,3 +87,5 @@ fn main() {
     store.remove(&1); // 로그아웃: 이때 해제
 }
 ```
+
+## 슬라이스

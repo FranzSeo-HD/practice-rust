@@ -30,7 +30,7 @@ fn add(a: i32, b: i32) -> i32 {
 
 ## 주의: `#`은 주석이 아니다
 
-`#[derive(Debug)]`, `#[test]`처럼 `#`은 **속성(attribute)**에 쓴다.
+`#[derive(Debug)]`, `#[test]`처럼 `#`은 **attribute**에 쓴다.
 (`Cargo.toml`에서는 `#`이 주석)
 
 ## 팁

@@ -2,9 +2,7 @@
 
 Java의 `class`는 없고 `struct`(데이터) + `impl`(메서드)로 나눠 쓴다. `interface`는 `trait`, 상속은 없다.
 
-## 정의와 생성
-
-## 메서드(impl)
+## 정의와 메서드(impl)
 
 `&self`는 읽기, `&mut self`는 변경. 생성자 대신 보통 `new` 함수를 만든다.
 

@@ -10,7 +10,7 @@
 - [데이터 타입](docs/01-basics/04-data-types.md)
 - [함수](docs/01-basics/05-functions.md)
 - [제어 흐름](docs/01-basics/06-control-flow.md)
-- [소유권](docs/01-basics/07-ownership.md)
+- [ownership](docs/01-basics/07-ownership.md)
 - [구조체](docs/01-basics/08-structs.md)
 - [열거형과 패턴 매칭](docs/01-basics/09-enums-match.md)
 - [컬렉션](docs/01-basics/10-collections.md)
@@ -19,6 +19,7 @@
 - [클로저와 이터레이터](docs/01-basics/13-closures-iterators.md)
 - [모듈](docs/01-basics/14-modules.md)
 - [테스트](docs/01-basics/15-testing.md)
+- [기호와 예약어](docs/01-basics/16-symbols-keywords.md)
 
 ## 심화 문법
 
