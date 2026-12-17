@@ -64,6 +64,74 @@ record Inactive() implements Status {}
 
 `match`로 variant를 구분해서 데이터를 꺼내며, 모든 variant를 처리하지 않으면 컴파일 에러가 난다.
 
+### Java의 sealed interface와 비교
+
+Java 17~21에 추가된 세 기능을 합치면 Rust의 `enum` + `match`와 같은 구조가 된다.
+
+| 기능 | 역할 | 버전 |
+|---|---|---|
+| `record` | 데이터만 담는 불변 class | 16 |
+| `sealed` | 구현할 수 있는 타입을 `permits`로 제한 | 17 |
+| `switch` 패턴 매칭 | 타입별 분기 | 21 |
+
+```java
+sealed interface Shape permits Circle, Rect {}
+record Circle(double r) implements Shape {}
+record Rect(double w, double h) implements Shape {}
+
+double area(Shape s) {
+    return switch (s) {
+        case Circle(double r)         -> Math.PI * r * r;   // record 분해 (21)
+        case Rect(double w, double h) -> w * h;
+    };                                                      // default 불필요
+}
+```
+
+```rust
+enum Shape {
+    Circle(f64),
+    Rect(f64, f64),
+}
+
+fn area(s: &Shape) -> f64 {
+    match s {
+        Shape::Circle(r) => 3.14 * r * r,
+        Shape::Rect(w, h) => w * h,
+    }
+}
+```
+
+| Java | Rust |
+|---|---|
+| `sealed interface` + `record`들 | `enum` + variant |
+| `permits`로 구현체 제한 | enum 정의 자체가 제한 |
+| `switch` 패턴 매칭 | `match` |
+| 모든 경우를 다루면 `default` 불필요 | 모든 variant를 다루지 않으면 컴파일 에러 |
+| 새 구현체를 추가하면 `switch`가 컴파일 에러 | 새 variant를 추가하면 `match`가 컴파일 에러 |
+
+일반 `interface`는 누구나 구현체를 추가할 수 있어서 `switch`에 `default`가 필수다. `sealed`는 가능한 경우를 컴파일러가 알기 때문에 **빠짐없이 처리했는지(exhaustive check)** 검사할 수 있다.
+
+### 여러 종류를 한 목록에 담기
+
+Java의 `List<Object>`는 무엇이든 담을 수 있지만 꺼낼 때 캐스팅이 필요하고, 틀리면 실행 중에 `ClassCastException`이 발생한다. Rust에는 공통 부모가 없으므로 담을 종류를 `enum`으로 정한다.
+
+```rust
+enum Value {
+    Int(i32),
+    Text(String),
+}
+
+fn main() {
+    let v = vec![Value::Int(1), Value::Text("hi".to_string())];
+    for x in &v {
+        match x {                          // 모든 종류를 처리해야 한다
+            Value::Int(n) => println!("{n}"),
+            Value::Text(s) => println!("{s}"),
+        }
+    }
+}
+```
+
 ## Option
 
 Java의 `Optional`에 해당하는 enum. Rust에는 `null`이 없어서 "값이 없을 수 있음"은 `Option<T>`(`Some(값)` 또는 `None`)로 표현한다.

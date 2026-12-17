@@ -281,6 +281,45 @@ let n: i32 = "12332".parse().unwrap(); // 문자열 → 숫자 (숫자가 아니
 
 `"12332".to_string()`도 결과가 같다.
 
+### String과 &str 비교
+
+| | `String` | `&str` |
+|---|---|---|
+| 정체 | `Vec<u8>`를 감싼 struct (항상 올바른 UTF-8) | 문자열 데이터를 가리키는 reference (ptr, len) |
+| owner | 자기 데이터를 소유 | 남의 데이터를 borrow |
+| 위치 | heap | 원본이 있는 곳 (리터럴이면 실행 파일 안) |
+| 수정 | `mut`면 가능 (`push_str`) | 불가 |
+| 만들기 | `String::from("hi")` | `"hi"` |
+| Java | `StringBuilder`에 가까움 | `String`에 가까움 |
+
+`String` ↔ `&str` 관계는 `Vec<T>` ↔ `&[T]`(slice) 관계와 같다. `String`은 `Vec<u8>`에 UTF-8 보장을 더한 것이고, `&str`은 `&[u8]`에 같은 보장을 더한 것이다.
+
+```rust
+fn greet(name: &str) {                 // parameter는 &str로 받는다
+    println!("hi {name}");
+}
+
+fn main() {
+    let a = "kim";                     // &str
+    let b = String::from("lee");       // String
+    let c: &str = &b;                  // String → &str: 복사 없음
+    let d: String = a.to_string();     // &str → String: heap 복사
+
+    greet(a);                          // 둘 다 넘길 수 있다
+    greet(&b);
+    println!("{c} {d}");
+}
+```
+
+| 상황 | 선택 |
+|---|---|
+| 읽기만 함, function parameter | `&str` |
+| 소유하고 수정, struct field에 저장 | `String` |
+
+소문자 `string`이라는 타입은 없다. `str`은 크기를 알 수 없는 타입이라 단독으로 쓰지 못하고 항상 `&str`로 쓴다.
+
+한글은 한 글자가 3바이트라 `len()`은 바이트 수를 돌려주고, `s[0]` 같은 인덱스 접근은 막혀 있다.
+
 ### 리터럴, 슬라이스, String
 
 | | 설명 | 데이터 위치 |
