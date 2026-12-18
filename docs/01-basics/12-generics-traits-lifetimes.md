@@ -45,7 +45,7 @@ fn main() {
 }
 ```
 
-### impl<T>와 메서드
+### `impl<T>`와 메서드
 
 위 `Wrapper`처럼 generic struct에 메서드를 붙일 때 `impl<T> 타입<T>` 형태를 쓴다.
 

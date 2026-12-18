@@ -1,0 +1,4 @@
+[book]
+title = "Rust 공부 노트"
+language = "ko"
+src = "docs"
