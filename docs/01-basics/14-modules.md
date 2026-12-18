@@ -90,6 +90,42 @@ fn main() {
 | `pub(crate)` | 같은 crate 전체 |
 | `pub` | 외부 crate까지 |
 
+## use
+
+경로를 현재 scope로 가져와 짧게 쓰게 한다. 파일 맨 위에 쓰는 게 관례이며, 가져오지 않아도 전체 경로로 쓸 수 있다.
+
+```rust
+use std::collections::HashMap;
+
+fn main() {
+    let a: HashMap<String, i32> = HashMap::new();
+    let b = std::collections::HashMap::<String, i32>::new();   // use 없이 전체 경로
+}
+```
+
+| 문법 | 의미 | 예 |
+|---|---|---|
+| `use a::B;` | 항목 하나 | `use std::fmt::Display;` |
+| `use a::{B, C};` | 같은 경로에서 여러 개 | `use std::collections::{HashMap, HashSet};` |
+| `use a::{self, B};` | module 자신과 항목 | `use std::io::{self, Read};` |
+| `use a::*;` | 전부(glob) | `use std::collections::*;` |
+| `use a::B as C;` | 이름 바꾸기 | `use std::io::Result as IoResult;` |
+| `pub use a::B;` | 가져오면서 다시 공개(re-export) | `pub use user::User;` |
+
+경로의 시작점은 세 가지다.
+
+| 시작 | 기준 |
+|---|---|
+| `crate::` | 현재 crate의 루트(`main.rs`) |
+| `self::` | 현재 module |
+| `super::` | 부모 module |
+
+- 함수는 `use a::func;`보다 `use a; a::func()`처럼 module까지만 가져오는 게 관례다. 어디서 온 함수인지 보인다. `struct`, `enum`, `trait`은 이름 자체를 가져온다.
+- 이름이 겹치면 컴파일 에러(E0252)다. `as`로 바꾸거나 module 경로로 구분한다.
+- glob(`*`)은 이름 출처가 불분명해지므로 테스트(`use super::*;`)나 prelude 정도에만 쓴다.
+- `Vec`, `String`, `Option`, `Result`, `Box`는 prelude라 `use` 없이 쓴다.
+- `mod`는 파일을 module로 **포함**하고, `use`는 이미 있는 경로를 **줄여 쓴다**. `use`만으로는 파일이 포함되지 않는다.
+
 ## 크레이트와 패키지
 
 ## 파일 이름 규칙
